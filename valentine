@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaskia ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family: "Segoe UI", sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#fff);
+    overflow:hidden;
+    color:#c2185b;
+}
+
+.container{z-index:2;padding:25px;}
+
+h1{font-size:2.2rem;margin-bottom:20px;}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:40px;
+    font-size:1.2rem;
+    margin:10px;
+    cursor:pointer;
+}
+
+#yesBtn{
+    background:white;
+    color:#e91e63;
+    font-weight:bold;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+#noBtn{
+    background:#e91e63;
+    color:white;
+    position:absolute;
+}
+
+/* hearts */
+.heart,.petal{
+    position:absolute;
+    top:-40px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="container">
+    <h1 id="typeText"></h1>
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<script>
+/* TYPEWRITER */
+const text="Zaskia… I have something to tell you… Will you be my Valentine?";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("typeText").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,60);
+    }
+}
+typing();
+
+/* YES BUTTON GROW */
+const yes=document.getElementById("yesBtn");
+let size=1;
+setInterval(()=>{
+    size+=0.03;
+    yes.style.transform=`scale(${size})`;
+},1000);
+
+/* NO BUTTON RUN */
+const no=document.getElementById("noBtn");
+no.onmouseover=()=>{
+    no.style.left=Math.random()*window.innerWidth+"px";
+    no.style.top=Math.random()*window.innerHeight+"px";
+};
+
+/* HEARTS */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(20+Math.random()*25)+"px";
+    h.style.animationDuration=(5+Math.random()*3)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+},500);
+
+/* ROSE PETALS */
+setInterval(()=>{
+    const p=document.createElement("div");
+    p.className="petal";
+    p.innerHTML="🌹";
+    p.style.left=Math.random()*100+"vw";
+    p.style.fontSize=(18+Math.random()*20)+"px";
+    p.style.animationDuration=(6+Math.random()*4)+"s";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),9000);
+},800);
+
+/* YES CLICK CONFETTI + NEW PAGE */
+yes.onclick=()=>{
+    for(let i=0;i<100;i++){
+        const c=document.createElement("div");
+        c.style.position="absolute";
+        c.style.width="8px";
+        c.style.height="8px";
+        c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        c.style.left=Math.random()*100+"vw";
+        c.style.top="-10px";
+        c.style.transition="3s";
+        document.body.appendChild(c);
+        setTimeout(()=>c.style.transform="translateY(100vh)",50);
+        setTimeout(()=>c.remove(),3000);
+    }
+
+    const w=window.open("");
+    w.document.write(`
+    <html>
+    <body style="display:flex;justify-content:center;align-items:center;height:100vh;
+    background:linear-gradient(135deg,#ffe4ec,#fff);
+    text-align:center;font-family:Georgia;color:#c2185b;padding:20px">
+
+    <div>
+    <h1>Happy Valentine's Day Zaskia ❤️</h1>
+    <p style="font-size:1.4rem;line-height:1.6">
+    I love you.<br><br>
+    You are my favorite place, my favorite smile,
+    and the most beautiful part of my life.
+    </p>
+
+    <audio autoplay loop controls>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+    </audio>
+    </div>
+    </body>
+    </html>
+    `);
+    w.document.close();
+};
+</script>
+
+</body>
+</html>
